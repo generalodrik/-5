@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Специалист</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+            button:hover {
+                background: #1e4ed8;
+            }
+
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 320px;
+        }
+
+            .popup-content h2 {
+                margin-top: 0;
+            }
+
+        .close-btn {
+            margin-top: 15px;
+            background: #2563eb;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>IT Специалист</h1>
+        <p>Разработка сайтов и поддержка</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Связаться со мной</h2>
+
+        <input type="text" id="name" placeholder="Ваше имя">
+
+<textarea id="message" placeholder="Ваше сообщение"></textarea>
+
+        <button onclick="sendMessage()">Отправить сообщение</button>
+
+    </div>
+
+
+    <div id="popup" class="popup">
+
+        <div class="popup-content">
+
+            <h2 id="popupTitle"></h2>
+
+            <p id="popupText"></p>
+
+            <button class="close-btn" onclick="closePopup()">Закрыть</button>
+
+        </div>
+
+    </div>
+
+    <script>function sendMessage(){
+
+let name=document.getElementById("name").value
+let message=document.getElementById("message").value
+
+if(name=="" || message==""){
+
+document.getElementById("popupTitle").innerText="Ошибка"
+document.getElementById("popupText").innerText="Пожалуйста заполните все поля."
+
+document.getElementById("popup").style.display="flex"
+
+return
+}
+
+document.getElementById("popupTitle").innerText="Сообщение отправлено"
+document.getElementById("popupText").innerText=
+"Спасибо, "+name+"! Я свяжусь с вами в ближайшее время."
+
+document.getElementById("popup").style.display="flex"
+
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none"
+}</script>
+
+</body>
+</html>
